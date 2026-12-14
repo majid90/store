@@ -8,10 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project.zip
+        with: { fetch-depth: 0 }
+      - name: Unzip project
         run: |
-          unzip -q -o project.zip -d work
-          echo "DIR=$(dirname "$(find work -name 'settings.gradle*' | head -1)")" >> "$GITHUB_ENV"
+          ZIP=project.zip
+          [ -f "$ZIP" ] || ZIP=$(git -c core.quotepath=off log --diff-filter=AMR --name-only --pretty=format: -- '*.zip' | while read -r f; do [ -f "$f" ] && echo "$f" && break; done)
+          [ -n "$ZIP" ] || { echo "No zip file in the repository. Files here:"; ls -la; exit 1; }
+          echo "Using $ZIP"
+          unzip -q -o "$ZIP" -d work
+          DIR=$(dirname "$(find work -name 'settings.gradle*' | head -1)")
+          echo "DIR=$DIR" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
