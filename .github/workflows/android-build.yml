@@ -1,1 +1,46 @@
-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
+name: Build APK from ZIP
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Unzip the newest zip
+        run: |
+          ZIP=$(git -c core.quotepath=off log --diff-filter=AMR --name-only --pretty=format: -- '*.zip' | while read -r f; do [ -f "$f" ] && echo "$f" && break; done)
+          [ -n "$ZIP" ] || { echo "No zip file found"; exit 1; }
+          echo "Using $ZIP"
+          mkdir work && unzip -q "$ZIP" -d work
+          DIR=$(dirname "$(find work -name 'settings.gradle*' | head -1)")
+          echo "DIR=$DIR" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Build signed APK
+        working-directory: ${{ env.DIR }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          bad=0
+          for n in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -n "${!n}" ]; then echo "OK      $n"; else echo "MISSING $n"; bad=1; fi
+          done
+          [ $bad = 0 ] || exit 1
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/key.jks"
+          keytool -list -keystore "$RUNNER_TEMP/key.jks" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" >/dev/null || { echo "Wrong STORE_PASSWORD or KEY_ALIAS"; exit 1; }
+          KEYSTORE_FILE="$RUNNER_TEMP/key.jks" gradle assembleRelease
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CODE=$((100 + GITHUB_RUN_NUMBER))
+          cp "$DIR/app/build/outputs/apk/release/app-release.apk" "store-1.$CODE.apk"
+          gh release create "v$CODE" "store-1.$CODE.apk" --repo "$GITHUB_REPOSITORY" --title "1.$CODE" --notes "تحديث 1.$CODE" --latest
