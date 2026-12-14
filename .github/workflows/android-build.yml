@@ -8,19 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - name: Unzip the newest zip
+      - name: Unzip project.zip
         run: |
-          ZIP=$(git -c core.quotepath=off log --diff-filter=AMR --name-only --pretty=format: -- '*.zip' | while read -r f; do [ -f "$f" ] && echo "$f" && break; done)
-          [ -n "$ZIP" ] || { echo "No zip file found"; exit 1; }
-          echo "Using $ZIP"
-          mkdir work && unzip -q "$ZIP" -d work
-          DIR=$(dirname "$(find work -name 'settings.gradle*' | head -1)")
-          echo "DIR=$DIR" >> "$GITHUB_ENV"
+          unzip -q -o project.zip -d work
+          echo "DIR=$(dirname "$(find work -name 'settings.gradle*' | head -1)")" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.7' }
+        with: { gradle-version: '8.10.2' }
       - name: Build signed APK
         working-directory: ${{ env.DIR }}
         env:
