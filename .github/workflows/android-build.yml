@@ -1,8 +1,8 @@
 name: Build APK from ZIP
 on:
-  push:
-    paths: ['**.zip', '.github/workflows/build.yml']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,7 +32,10 @@ jobs:
           [ -n "$KEYSTORE_BASE64" ] || { echo "Missing secret KEYSTORE_BASE64"; exit 1; }
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/key.jks"
           KEYSTORE_FILE="$RUNNER_TEMP/key.jks" gradle assembleRelease
-      - uses: actions/upload-artifact@v4
-        with:
-          name: store-apk
-          path: ${{ env.DIR }}/app/build/outputs/apk/release/*.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CODE=$((100 + GITHUB_RUN_NUMBER))
+          cp "$DIR/app/build/outputs/apk/release/app-release.apk" "store-1.$CODE.apk"
+          gh release create "v$CODE" "store-1.$CODE.apk" --repo "$GITHUB_REPOSITORY" --title "1.$CODE" --notes "تحديث 1.$CODE" --latest
